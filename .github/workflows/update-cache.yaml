@@ -99,12 +99,13 @@ jobs:
 
       - name: "Update {renv} deps and determine if a PR is needed"
         id: update
-        uses: carpentries/actions/update-lockfile@v1
+        uses: carpentries/actions/update-lockfile@feat/renv-restore-retry-1
         with:
           update: ${{ env.UPDATE_PACKAGES }}
           force-renv-init: ${{ env.FORCE_RENV_INIT }}
           generate-cache: ${{ env.LOCKFILE_CACHE_GEN }}
           cache-version: ${{ secrets.CACHE_VERSION }}
+          vise-ref: "feat/renv-restore-retry-1"
 
       - name: "Validate Current Org and Workflow"
         id: validate-org-workflow
